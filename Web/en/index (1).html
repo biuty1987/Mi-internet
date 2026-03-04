@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Tools</title>
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#333}
+header{background:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+a{text-decoration:none;color:#2563eb;font-weight:700}
+.container{max-width:1000px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:#fff;padding:20px;border-radius:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.1);cursor:pointer;user-select:none}
+.card:active{background:#eef2ff}
+.tool{display:none;background:#fff;margin-top:20px;padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+input{margin-top:10px;max-width:100%}
+button{padding:10px 14px;background:#2563eb;color:#fff;border:0;border-radius:8px;margin-top:10px;cursor:pointer}
+button:disabled{background:#94a3b8;cursor:not-allowed}
+img{max-width:100%;margin-top:15px;border-radius:10px}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div><b>ImageTools</b></div>
+<div>
+<a href="../es/index.html">ES</a> |
+<a href="../en/index.html">EN</a>
+</div>
+</header>
+
+<div class="container">
+
+<h2>Simple and fast image tools</h2>
+
+<p>Convert, compress, and resize images from your phone or computer.</p>
+
+
+<div class="grid">
+
+<div class="card" onclick="mostrar('webp')">
+WebP → JPG
+</div>
+
+<div class="card" onclick="mostrar('jpg')">
+JPG → PNG
+</div>
+
+<div class="card" onclick="mostrar('comp')">
+Compress image
+</div>
+
+<div class="card" onclick="mostrar('resize')">
+Resize
+</div>
+
+</div>
+
+
+
+<div class="tool" id="webp">
+
+<h3>WebP → JPG</h3>
+
+<input type="file" accept="image/webp" onchange="cargarWebp(event)">
+
+<img id="previewWebp">
+
+<br>
+
+<button id="btnWebp" onclick="convertirWebp()" disabled>
+
+Convert to JPG
+
+</button>
+
+<br>
+
+<a id="descargarWebp"></a>
+
+</div>
+
+
+
+<div class="tool" id="jpg">
+
+<h3>JPG → PNG</h3>
+
+<input type="file" accept="image/jpeg" onchange="cargarJpg(event)">
+
+<img id="previewJpg">
+
+<br>
+
+<button id="btnJpg" onclick="convertirJpg()" disabled>
+
+Convert to PNG
+
+</button>
+
+<br>
+
+<a id="descargarJpg"></a>
+
+</div>
+
+
+
+<div class="tool" id="comp">
+
+<h3>Compress image</h3>
+
+<input type="file" accept="image/*" onchange="cargarComp(event)">
+
+<img id="previewComp">
+
+<br>
+
+<button id="btnComp" onclick="comprimir()" disabled>
+
+Compress
+
+</button>
+
+<br>
+
+<a id="descargarComp"></a>
+
+</div>
+
+
+
+<div class="tool" id="resize">
+
+<h3>Resize</h3>
+
+<input type="file" accept="image/*" onchange="cargarResize(event)">
+
+<img id="previewResize">
+
+<br>
+
+<input type="number" id="ancho" placeholder="Width (px)">
+
+<input type="number" id="alto" placeholder="Height (px)">
+
+<br>
+
+<button id="btnResize" onclick="resize()" disabled>
+
+Resize
+
+</button>
+
+<br>
+
+<a id="descargarResize"></a>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+// Show tool
+
+function mostrar(id){
+
+document.querySelectorAll(".tool").forEach(el=>el.style.display="none")
+
+const box=document.getElementById(id)
+
+box.style.display="block"
+
+box.scrollIntoView({behavior:"smooth"})
+
+}
+
+
+
+// WEBP
+
+let webpFile
+
+function cargarWebp(e){
+
+webpFile=e.target.files[0]
+
+document.getElementById("previewWebp").src=URL.createObjectURL(webpFile)
+
+document.getElementById("btnWebp").disabled=false
+
+}
+
+
+
+function convertirWebp(){
+
+let img=new Image()
+
+img.src=URL.createObjectURL(webpFile)
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+
+canvas.width=img.width
+
+canvas.height=img.height
+
+canvas.getContext("2d").drawImage(img,0,0)
+
+let link=document.getElementById("descargarWebp")
+
+link.href=canvas.toDataURL("image/jpeg")
+
+link.download="image.jpg"
+
+link.innerText="Download JPG"
+
+}
+
+}
+
+
+
+// JPG
+
+let jpgFile
+
+function cargarJpg(e){
+
+jpgFile=e.target.files[0]
+
+document.getElementById("previewJpg").src=URL.createObjectURL(jpgFile)
+
+document.getElementById("btnJpg").disabled=false
+
+}
+
+
+
+function convertirJpg(){
+
+let img=new Image()
+
+img.src=URL.createObjectURL(jpgFile)
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+
+canvas.width=img.width
+
+canvas.height=img.height
+
+canvas.getContext("2d").drawImage(img,0,0)
+
+let link=document.getElementById("descargarJpg")
+
+link.href=canvas.toDataURL("image/png")
+
+link.download="image.png"
+
+link.innerText="Download PNG"
+
+}
+
+}
+
+
+
+// COMPRESS
+
+let compFile
+
+function cargarComp(e){
+
+compFile=e.target.files[0]
+
+document.getElementById("previewComp").src=URL.createObjectURL(compFile)
+
+document.getElementById("btnComp").disabled=false
+
+}
+
+
+
+function comprimir(){
+
+let img=new Image()
+
+img.src=URL.createObjectURL(compFile)
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+
+canvas.width=img.width
+
+canvas.height=img.height
+
+canvas.getContext("2d").drawImage(img,0,0)
+
+let link=document.getElementById("descargarComp")
+
+link.href=canvas.toDataURL("image/jpeg",0.6)
+
+link.download="compressed.jpg"
+
+link.innerText="Download image"
+
+}
+
+}
+
+
+
+// RESIZE
+
+let resizeFile
+
+function cargarResize(e){
+
+resizeFile=e.target.files[0]
+
+document.getElementById("previewResize").src=URL.createObjectURL(resizeFile)
+
+document.getElementById("btnResize").disabled=false
+
+}
+
+
+
+function resize(){
+
+let w=document.getElementById("ancho").value
+
+let h=document.getElementById("alto").value
+
+let img=new Image()
+
+img.src=URL.createObjectURL(resizeFile)
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas")
+
+canvas.width=w
+
+canvas.height=h
+
+canvas.getContext("2d").drawImage(img,0,0,w,h)
+
+let link=document.getElementById("descargarResize")
+
+link.href=canvas.toDataURL("image/jpeg")
+
+link.download="resize.jpg"
+
+link.innerText="Download image"
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
